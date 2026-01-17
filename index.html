@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON to Dashboard AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            /* Blue-500 */
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 to-slate-200 h-screen w-full overflow-hidden text-slate-800">
+
+    <!-- Top Bar -->
+    <nav
+        class="h-14 bg-white/80 border-b border-gray-200 flex items-center px-6 justify-between backdrop-blur-sm fixed w-full top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg">D
+            </div>
+            <h1 class="font-bold text-lg tracking-tight">Dashboard.Gen</h1>
+        </div>
+        <div class="text-xs font-medium px-3 py-1 bg-blue-50 text-blue-600 rounded-full border border-blue-100">
+            Powered by AWS Bedrock
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-14 h-screen flex">
+
+        <!-- Left Pane: Input (40%) -->
+        <div class="w-[40%] flex flex-col h-full border-r border-gray-200 bg-white shadow-xl z-20">
+            <div class="p-6 flex flex-col h-full gap-6">
+
+                <!-- JSON Input -->
+                <div class="flex-1 flex flex-col gap-2 min-h-0">
+                    <label class="text-sm font-semibold text-gray-700 flex justify-between">
+                        <span>Raw JSON Data</span>
+                        <span class="text-xs text-gray-400 font-normal">Paste your array of objects</span>
+                    </label>
+                    <textarea id="jsonInput"
+                        class="w-full h-full p-4 font-mono text-xs bg-slate-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none resize-none transition-all shadow-inner"
+                        placeholder='[
+  { "month": "Jan", "sales": 120, "region": "North" },
+  { "month": "Feb", "sales": 150, "region": "North" },
+  ...
+]' spellcheck="false"></textarea>
+                </div>
+
+                <!-- Instruction Input -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-gray-700">User Prompt</label>
+                    <div class="relative">
+                        <input type="text" id="promptInput"
+                            class="w-full p-4 pr-12 text-sm bg-white border border-gray-200 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                            placeholder="e.g. Make it look modern and use blue charts">
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button id="generateBtn" onclick="generateDashboard()"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/20 active:scale-[0.98] flex justify-center items-center gap-2">
+                    <span id="btnText">Generate Dashboard</span>
+                    <div id="btnLoader" class="loader hidden"
+                        style="border-top-color: white; border-width: 2px; width: 16px; height: 16px;"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Pane: Output (60%) -->
+        <div class="w-[60%] h-full bg-gray-50 flex flex-col relative">
+
+            <!-- Empty State -->
+            <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 z-0">
+                <div class="w-16 h-16 bg-gray-200 rounded-2xl mb-4 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                </div>
+                <p class="font-medium">Ready to visualize your data</p>
+                <p class="text-sm mt-1 opacity-70">Paste JSON to generate a dashboard.</p>
+            </div>
+
+
+
+            <!-- Content Area -->
+            <!-- Content Area -->
+            <div id="outputContent" class="flex-1 relative hidden overflow-hidden">
+                <iframe id="previewFrame" class="w-full h-full border-none bg-white"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg transform translate-y-24 transition-transform duration-300 text-sm font-medium z-50">
+        Operation successful
+    </div>
+
+    <script>
+        let currentHtml = '';
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = `fixed bottom-6 right-6 px-4 py-3 rounded-lg shadow-lg transform transition-transform duration-300 text-sm font-medium z-50 ${isError ? 'bg-red-500 text-white' : 'bg-gray-800 text-white'}`;
+            toast.style.transform = 'translateY(0)';
+            setTimeout(() => { toast.style.transform = 'translateY(150px)'; }, 3000);
+        }
+
+
+
+
+
+        async function generateDashboard() {
+            const jsonText = document.getElementById('jsonInput').value;
+            const instruction = document.getElementById('promptInput').value || "Create a clean dashboard based on this data.";
+            const btn = document.getElementById('generateBtn');
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('btnLoader');
+
+            if (!jsonText) {
+                showToast('Please provide JSON data', true);
+                return;
+            }
+
+            try {
+                // Parse JSON to ensure validity before sending
+                const parsed = JSON.parse(jsonText);
+                if (typeof parsed !== 'object' || parsed === null) {
+                    showToast('Invalid JSON: Must be an Array or Object', true);
+                    return;
+                }
+
+                // Loading State
+                btn.disabled = true;
+                btn.classList.add('opacity-75', 'cursor-not-allowed');
+                btnText.innerText = 'Generating...';
+                loader.classList.remove('hidden');
+
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ json_data: parsed, instruction: instruction })
+                });
+                console.log(response);
+
+                if (!response.ok) throw new Error('Generation failed');
+
+                const result = await response.json();
+                currentHtml = result.html;
+
+                // Update UI
+                const iframe = document.getElementById('previewFrame');
+                iframe.srcdoc = currentHtml;
+
+
+                // Show Content
+                document.getElementById('emptyState').classList.add('hidden');
+                document.getElementById('outputContent').classList.remove('hidden');
+
+                showToast('Dashboard generated successfully!');
+
+            } catch (error) {
+                console.error(error);
+                showToast('Error: ' + error.message, true); // Basic error handling
+                if (error instanceof SyntaxError) {
+                    showToast('Invalid JSON format', true);
+                }
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                btnText.innerText = 'Generate Dashboard';
+                loader.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>
