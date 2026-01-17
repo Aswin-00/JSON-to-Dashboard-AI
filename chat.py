@@ -2,7 +2,9 @@ import json
 import boto3
 from typing import Dict, Any
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
 def call_bedrock(schema: Dict[str, Any], sample: Any, instruction: str) -> str:
     """
     Calls AWS Bedrock to generate the complete HTML dashboard code.
