@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON to Dashboard AI</title>
+    <title>Dashboard Builder</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.js"></script>
@@ -103,7 +103,8 @@
                     <div class="relative">
                         <input type="text" id="promptInput"
                             class="w-full p-4 pr-12 text-sm bg-white border border-gray-200 rounded-xl shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                            placeholder="e.g. Make it look modern and use blue charts">
+                            placeholder="e.g. Make it look modern and use blue charts"
+                            onkeydown="if(event.key === 'Enter') generateDashboard()">
                     </div>
                 </div>
 
@@ -210,6 +211,9 @@
                 // Show Content
                 document.getElementById('emptyState').classList.add('hidden');
                 document.getElementById('outputContent').classList.remove('hidden');
+
+                // Pretty-print JSON back into the textarea
+                document.getElementById('jsonInput').value = JSON.stringify(parsed, null, 2);
 
                 showToast('Dashboard generated successfully!');
 
