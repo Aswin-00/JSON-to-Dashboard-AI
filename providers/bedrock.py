@@ -5,6 +5,20 @@ from typing import Dict, Any
 from .base import ChatModelBase
 
 class BedrockModel(ChatModelBase):
+    """
+    AWS Bedrock implementation for dashboard generation.
+
+    This provider interacts with LLMs via the AWS Bedrock Runtime. It uses the
+    master 'system_prompt.md' to guide the code generation process.
+
+    Prerequisites:
+        - Active AWS account with Bedrock access enabled for the requested model.
+        - AWS credentials configured (profile name set via 'aws-profile' in .env).
+
+    Methods:
+        call_model(schema, sample, instruction): Sends the prompt to Bedrock and returns clean HTML.
+    """
+
     def __init__(self, model_id: str = 'openai.gpt-oss-120b-1:0'):
         super().__init__(model_id)
         

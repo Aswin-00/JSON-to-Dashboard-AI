@@ -1,10 +1,23 @@
 import json
 import re
 from typing import Dict, Any
-import os
 from dotenv import load_dotenv
 load_dotenv()
 class ChatModelBase:
+
+    """
+    Base class for AI model providers. This class serves as a template for 
+    integrating different LLM engines (e.g., Bedrock, OpenAI, Anthropic).
+
+    Attributes:
+        model_id (str): The unique identifier for the specific model to be used.
+        system_prompt (str): The master instructions loaded from 'system_prompt.md'.
+
+    Methods:
+        call_model(schema, sample, instruction): Abstract method to generate dashboard code.
+        sanitize_json_for_js_injection(data): Sanitizes JSON for safe embedding in HTML script tags.
+        strip_wrappers(text): Cleans the LLM response by removing potential reasoning or XML tags.
+    """
     def __init__(self, model_id: str):
         self.model_id = model_id
         with open("providers/system_prompt.md", "r") as f:

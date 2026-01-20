@@ -6,7 +6,7 @@ A powerful AI-driven application that transforms raw JSON data into beautiful, i
 
 - **AI-Powered Visualization**: Uses AWS Bedrock to intelligently choose the best charts and layout for your data.
 - **Interactive UI**: Paste your JSON, give instructions (e.g., "Use dark mode", "Add a sales heat map"), and watch the dashboard generate in real-time.
-- **Clean Architecture**: Refactored with a provider-based pattern for easy extension to other AI models.
+- **Clean Architecture**: For easy extension to other AI models.
 - **FastAPI Backend**: High-performance Python backend for handling data schema extraction and LLM calls.
 
 ## 📁 Project Structure
