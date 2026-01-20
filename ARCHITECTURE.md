@@ -45,5 +45,3 @@ generated_html = model.call_model(schema, sample, instruction)
 injection_script = f"<script>window.RAW_DATA = {full_data};</script>"
 final_html = generated_html.replace("<body>", "<body>" + injection_script)
 ```
-
-By following this pattern, we combine the **intelligence of AI** with the **efficiency of local computing.**
