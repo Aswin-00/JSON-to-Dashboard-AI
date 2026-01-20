@@ -1,6 +1,8 @@
 # JSON to Dashboard AI
 
-A powerful AI-driven application that transforms raw JSON data into beautiful, interactive dashboards using AWS Bedrock.
+![Dashboard Preview](./dashboard.png)
+
+A AI-driven application that transforms raw JSON data into beautiful, dashboards using AWS Bedrock.
 
 ## 🚀 Features
 
@@ -20,6 +22,8 @@ A powerful AI-driven application that transforms raw JSON data into beautiful, i
 │   └── system_prompt.md   # AI generation rules
 ├── templates/             # Frontend assets
 │   └── index.html         # Main dashboard builder interface
+├── ARCHITECTURE.md        # Detailed system design
+├── dashboard.png          # Preview image
 └── requirements.txt       # Project dependencies
 ```
 
@@ -56,9 +60,14 @@ python app.py
 ```
 Open your browser and navigate to `http://localhost:8000`.
 
+## 🏗️ System Architecture
+This project uses a **Local Data Injection** pattern to handle large datasets efficiently while maintaining privacy and reducing costs.
+👉 **[Read the full Architecture Documentation here](./ARCHITECTURE.md)**
+
 ## 📖 Usage
 
 1. Paste an array of JSON objects into the **Raw JSON Data** textarea.
 2. Enter a prompt in the **User Prompt** field (e.g., "Create a summary dashboard with a focus on monthly growth").
 3. Press **Enter** or click **Generate Dashboard**.
 4. View the live interactive preview in the right pane.
+

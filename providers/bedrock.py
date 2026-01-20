@@ -57,18 +57,7 @@ class BedrockModel(ChatModelBase):
             
             response_body = json.loads(response.get("body").read())
             content_text = response_body['choices'][0]['message']['content']
-            
-            # Clean up Markdown formatting
-            cleaned_html = content_text.strip()
-            if cleaned_html.startswith("```html"):
-                cleaned_html = cleaned_html[7:]
-            elif cleaned_html.startswith("```"):
-                cleaned_html = cleaned_html[3:]
-            
-            if cleaned_html.endswith("```"):
-                cleaned_html = cleaned_html[:-3]
-                
-            return cleaned_html.strip()
+            return content_text.strip()
 
         except Exception as e:
             print(f"Error calling Bedrock: {e}")
