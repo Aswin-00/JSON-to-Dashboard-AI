@@ -55,10 +55,7 @@ async def generate_dashboard(request: GenerateRequest):
 
     data_json_safe = model.sanitize_json_for_js_injection(request.json_data)    
     # Create the script tag that makes the data available globally
-    with open("./data.json", "w") as f:
-        f.write(data_json_safe)
-        f.close()
-
+ 
     injection_script = f"""
     <script>
         window.RAW_DATA = {data_json_safe};

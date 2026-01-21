@@ -71,3 +71,9 @@ This project uses a **Local Data Injection** pattern to handle large datasets ef
 3. Press **Enter** or click **Generate Dashboard**.
 4. View the live interactive preview in the right pane.
 
+## 🚀 Future Scope of Improvements
+
+While the current version provides a robust "JSON to Dashboard" transformation, several enhancements could further elevate the platform:
+
+- **Multi-Dataset Support**: Currently, the dashboard renders data from a single JSON source. A key improvement would be supporting multiple JSON files to enable comparative analysis and complex data relationships within a single dashboard.
+
